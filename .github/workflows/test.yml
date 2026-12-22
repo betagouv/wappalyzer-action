@@ -1,0 +1,22 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./
+        with:
+          url: https://beta.gouv.fr
+          output: wappalyzer.json
+      - name: Check that technologies are detected
+        run: jq -e '.technologies | length > 0' wappalyzer.json

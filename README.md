@@ -9,7 +9,7 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: "socialgouv/wappalyzer-action@master"
+      - uses: "betagouv/wappalyzer-action@master"
         with:
           url: http://www.free.fr
           output: report.json

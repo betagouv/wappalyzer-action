@@ -34,15 +34,21 @@ const scan = async (url) => {
     return results;
   } catch (error) {
     await wappalyzer.destroy();
-    console.error(error);
+    throw error;
   }
 };
 
 if (require.main === module) {
   const url = process.argv[process.argv.length - 1];
   scan(url)
-    .then((d) => console.log(JSON.stringify(d)))
-    .catch(console.log);
+    .then((d) => {
+      // wappalyzer leaves pending handles: exit explicitly once stdout is flushed
+      process.stdout.write(`${JSON.stringify(d)}\n`, () => process.exit(0));
+    })
+    .catch((error) => {
+      console.error(error);
+      process.exit(1);
+    });
 }
 
 module.exports = scan;

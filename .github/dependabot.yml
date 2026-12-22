@@ -7,3 +7,7 @@ updates:
     # Check the npm registry for updates every day (weekdays)
     schedule:
       interval: "daily"
+    ignore:
+      # wappalyzer >= 7 is an empty package on npm: 6.10.66 is the last usable version
+      - dependency-name: "wappalyzer"
+        versions: [">=7"]
